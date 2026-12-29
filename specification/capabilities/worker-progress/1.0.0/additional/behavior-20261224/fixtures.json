@@ -1,0 +1,305 @@
+{
+  "format": "protabyte.fixtures/v0.1",
+  "id": "worker-progress-behavior-20261224",
+  "capability": {
+    "id": "synthetic.worker-progress",
+    "version": "1.0.0"
+  },
+  "cases": [
+    {
+      "id": "WRK-B01",
+      "title": "An undeclared field that is null",
+      "requirements": [
+        "WRK-001"
+      ],
+      "input": {
+        "now_s": 1000,
+        "started_at_s": 0,
+        "deadline_s": 2000,
+        "last_progress_at_s": 900,
+        "completed_units": 1,
+        "total_units": 4,
+        "stall_after_s": 300,
+        "reported_state": "running",
+        "note": null
+      }
+    },
+    {
+      "id": "WRK-B02",
+      "title": "An undeclared field that differs from an optional one in case only",
+      "requirements": [
+        "WRK-001"
+      ],
+      "input": {
+        "now_s": 1000,
+        "started_at_s": 0,
+        "deadline_s": 2000,
+        "completed_units": 1,
+        "total_units": 4,
+        "stall_after_s": 300,
+        "reported_state": "running",
+        "Last_Progress_At_S": 900
+      }
+    },
+    {
+      "id": "WRK-B03",
+      "title": "Two undeclared fields on both sides of the surrogates",
+      "requirements": [
+        "WRK-001"
+      ],
+      "input": {
+        "\ud83d\ude00": 1,
+        "\uff5a": 1,
+        "now_s": 1000,
+        "started_at_s": 0,
+        "deadline_s": 2000,
+        "last_progress_at_s": 900,
+        "completed_units": 1,
+        "total_units": 4,
+        "stall_after_s": 300,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-B04",
+      "title": "Two undeclared fields, the later one sent first",
+      "requirements": [
+        "WRK-001"
+      ],
+      "input": {
+        "note": 1,
+        "Note": 1,
+        "now_s": 1000,
+        "started_at_s": 0,
+        "deadline_s": 2000,
+        "last_progress_at_s": 900,
+        "completed_units": 1,
+        "total_units": 4,
+        "stall_after_s": 300,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-B05",
+      "title": "An undeclared field and moments out of order",
+      "requirements": [
+        "WRK-001"
+      ],
+      "input": {
+        "now_s": 5,
+        "started_at_s": 10,
+        "deadline_s": 2000,
+        "completed_units": 1,
+        "total_units": 4,
+        "stall_after_s": 300,
+        "reported_state": "running",
+        "id": 7
+      }
+    },
+    {
+      "id": "WRK-B06",
+      "title": "The state is unknown and the total is zero",
+      "requirements": [
+        "WRK-001"
+      ],
+      "input": {
+        "now_s": 1000,
+        "started_at_s": 0,
+        "deadline_s": 2000,
+        "last_progress_at_s": 900,
+        "completed_units": 1,
+        "total_units": 0,
+        "stall_after_s": 300,
+        "reported_state": "stopped"
+      }
+    },
+    {
+      "id": "WRK-B07",
+      "title": "The start is null and the deadline is absent",
+      "requirements": [
+        "WRK-001"
+      ],
+      "input": {
+        "now_s": 1000,
+        "started_at_s": null,
+        "last_progress_at_s": 900,
+        "completed_units": 1,
+        "total_units": 4,
+        "stall_after_s": 300,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-B08",
+      "title": "The last field has a wrong value and the first has the wrong type",
+      "requirements": [
+        "WRK-001"
+      ],
+      "input": {
+        "now_s": "1000",
+        "started_at_s": 0,
+        "deadline_s": 2000,
+        "last_progress_at_s": 900,
+        "completed_units": 1,
+        "total_units": 4,
+        "stall_after_s": 300,
+        "reported_state": "Running"
+      }
+    },
+    {
+      "id": "WRK-B09",
+      "title": "The state is written with a capital",
+      "requirements": [
+        "WRK-001"
+      ],
+      "input": {
+        "now_s": 1000,
+        "started_at_s": 0,
+        "deadline_s": 2000,
+        "last_progress_at_s": 900,
+        "completed_units": 1,
+        "total_units": 4,
+        "stall_after_s": 300,
+        "reported_state": "Running"
+      }
+    },
+    {
+      "id": "WRK-B10",
+      "title": "No evidence, idle for one second more than the limit",
+      "requirements": [
+        "WRK-006",
+        "WRK-007"
+      ],
+      "input": {
+        "now_s": 301,
+        "started_at_s": 0,
+        "deadline_s": 2000,
+        "completed_units": 1,
+        "total_units": 4,
+        "stall_after_s": 300,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-B11",
+      "title": "No evidence, idle for an hour",
+      "requirements": [
+        "WRK-006",
+        "WRK-007"
+      ],
+      "input": {
+        "now_s": 3600,
+        "started_at_s": 0,
+        "deadline_s": 7200,
+        "completed_units": 1,
+        "total_units": 4,
+        "stall_after_s": 60,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-B12",
+      "title": "Null evidence, idle for one second more than the limit",
+      "requirements": [
+        "WRK-006"
+      ],
+      "input": {
+        "now_s": 301,
+        "started_at_s": 0,
+        "deadline_s": 2000,
+        "last_progress_at_s": null,
+        "completed_units": 1,
+        "total_units": 4,
+        "stall_after_s": 300,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-B13",
+      "title": "Null evidence, idle for exactly the limit",
+      "requirements": [
+        "WRK-006"
+      ],
+      "input": {
+        "now_s": 300,
+        "started_at_s": 0,
+        "deadline_s": 2000,
+        "last_progress_at_s": null,
+        "completed_units": 1,
+        "total_units": 4,
+        "stall_after_s": 300,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-B14",
+      "title": "Too many units and moments out of order",
+      "requirements": [
+        "WRK-002"
+      ],
+      "input": {
+        "now_s": 5,
+        "started_at_s": 10,
+        "deadline_s": 2000,
+        "completed_units": 5,
+        "total_units": 4,
+        "stall_after_s": 300,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-B15",
+      "title": "Overdue and paused without evidence",
+      "requirements": [
+        "WRK-006",
+        "WRK-007"
+      ],
+      "input": {
+        "now_s": 2001,
+        "started_at_s": 0,
+        "deadline_s": 2000,
+        "completed_units": 1,
+        "total_units": 4,
+        "stall_after_s": 300,
+        "reported_state": "paused"
+      }
+    },
+    {
+      "id": "WRK-B16",
+      "title": "Finished after the deadline",
+      "requirements": [
+        "WRK-004",
+        "WRK-006",
+        "WRK-008"
+      ],
+      "input": {
+        "now_s": 2500,
+        "started_at_s": 0,
+        "deadline_s": 2000,
+        "last_progress_at_s": 2400,
+        "completed_units": 4,
+        "total_units": 4,
+        "stall_after_s": 300,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-B17",
+      "title": "One unit short of a very large total",
+      "requirements": [
+        "WRK-004",
+        "WRK-008"
+      ],
+      "input": {
+        "now_s": 1000,
+        "started_at_s": 0,
+        "deadline_s": 2000,
+        "last_progress_at_s": 900,
+        "completed_units": 999999999,
+        "total_units": 1000000000,
+        "stall_after_s": 300,
+        "reported_state": "running"
+      }
+    }
+  ]
+}

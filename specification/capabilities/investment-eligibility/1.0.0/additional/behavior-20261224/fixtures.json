@@ -1,0 +1,191 @@
+{
+  "format": "protabyte.fixtures/v0.1",
+  "id": "investment-eligibility-behavior-20261224",
+  "capability": {
+    "id": "synthetic.investment-eligibility",
+    "version": "1.0.0"
+  },
+  "cases": [
+    {
+      "id": "INV-B01",
+      "title": "An undeclared field that is null",
+      "requirements": [
+        "INV-001"
+      ],
+      "input": {
+        "cost_cents": 1000,
+        "monthly_return_cents": 100,
+        "budget_cents": 1000,
+        "max_payback_months": 10,
+        "note": null
+      }
+    },
+    {
+      "id": "INV-B02",
+      "title": "An undeclared field that differs from a declared one in case only",
+      "requirements": [
+        "INV-001"
+      ],
+      "input": {
+        "cost_cents": 1000,
+        "monthly_return_cents": 100,
+        "budget_cents": 1000,
+        "max_payback_months": 10,
+        "Budget_Cents": 1
+      }
+    },
+    {
+      "id": "INV-B03",
+      "title": "Two undeclared fields on both sides of the surrogates",
+      "requirements": [
+        "INV-001"
+      ],
+      "input": {
+        "\ud83d\ude00": 1,
+        "\uff5a": 1,
+        "cost_cents": 1000,
+        "monthly_return_cents": 100,
+        "budget_cents": 1000,
+        "max_payback_months": 10
+      }
+    },
+    {
+      "id": "INV-B04",
+      "title": "Two undeclared fields, the later one sent first",
+      "requirements": [
+        "INV-001"
+      ],
+      "input": {
+        "a": 1,
+        "Z": 1,
+        "cost_cents": 1000,
+        "monthly_return_cents": 100,
+        "budget_cents": 1000,
+        "max_payback_months": 10
+      }
+    },
+    {
+      "id": "INV-B05",
+      "title": "An undeclared field and a declared one that is absent",
+      "requirements": [
+        "INV-001"
+      ],
+      "input": {
+        "monthly_return_cents": 100,
+        "budget_cents": 1000,
+        "max_payback_months": 10,
+        "extra": 1
+      }
+    },
+    {
+      "id": "INV-B06",
+      "title": "The first field is out of range and the second is absent",
+      "requirements": [
+        "INV-001"
+      ],
+      "input": {
+        "cost_cents": 0,
+        "budget_cents": 1000,
+        "max_payback_months": 10
+      }
+    },
+    {
+      "id": "INV-B07",
+      "title": "The first field has the wrong type and the last is null",
+      "requirements": [
+        "INV-001"
+      ],
+      "input": {
+        "cost_cents": "1000",
+        "monthly_return_cents": 100,
+        "budget_cents": 1000,
+        "max_payback_months": null
+      }
+    },
+    {
+      "id": "INV-B08",
+      "title": "The third field is null and the fourth is absent",
+      "requirements": [
+        "INV-001"
+      ],
+      "input": {
+        "cost_cents": 1000,
+        "monthly_return_cents": 100,
+        "budget_cents": null
+      }
+    },
+    {
+      "id": "INV-B09",
+      "title": "A purchase of middling size, over the budget by one",
+      "requirements": [
+        "INV-003",
+        "INV-004",
+        "INV-005"
+      ],
+      "input": {
+        "cost_cents": 2500000,
+        "monthly_return_cents": 1250000,
+        "budget_cents": 2499999,
+        "max_payback_months": 24
+      }
+    },
+    {
+      "id": "INV-B10",
+      "title": "A purchase of middling size, one month too long",
+      "requirements": [
+        "INV-002",
+        "INV-003",
+        "INV-004"
+      ],
+      "input": {
+        "cost_cents": 7300001,
+        "monthly_return_cents": 100000,
+        "budget_cents": 9000000,
+        "max_payback_months": 73
+      }
+    },
+    {
+      "id": "INV-B11",
+      "title": "Over the budget and too long",
+      "requirements": [
+        "INV-004",
+        "INV-005"
+      ],
+      "input": {
+        "cost_cents": 50000,
+        "monthly_return_cents": 100,
+        "budget_cents": 49999,
+        "max_payback_months": 499
+      }
+    },
+    {
+      "id": "INV-B12",
+      "title": "Over the budget and no return",
+      "requirements": [
+        "INV-004",
+        "INV-005"
+      ],
+      "input": {
+        "cost_cents": 50000,
+        "monthly_return_cents": 0,
+        "budget_cents": 49999,
+        "max_payback_months": 499
+      }
+    },
+    {
+      "id": "INV-B13",
+      "title": "The longest payback of all",
+      "requirements": [
+        "INV-002",
+        "INV-003",
+        "INV-004"
+      ],
+      "input": {
+        "cost_cents": 100000000000,
+        "monthly_return_cents": 1,
+        "budget_cents": 100000000000,
+        "max_payback_months": 600
+      }
+    }
+  ]
+}

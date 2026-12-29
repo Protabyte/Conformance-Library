@@ -1,0 +1,169 @@
+{
+  "format": "protabyte.oracle/v0.1",
+  "id": "worker-progress-behavior-20261224-hand-derived",
+  "capability": {
+    "id": "synthetic.worker-progress",
+    "version": "1.0.0"
+  },
+  "fixtures": "worker-progress-behavior-20261224",
+  "method": "Worked out by hand from the requirement statements and PROFILE.md on 2026-12-24, before any implementation was run on them. The second independent review had named kinds of wrong programs that still passed. The reviewer's programs and cases were not seen.",
+  "author": "The AI session that also wrote the specification, the original cases, both reference evaluators and the verifier",
+  "expected": {
+    "WRK-B01": {
+      "outcome": {
+        "kind": "error",
+        "code": "unknown_field",
+        "field": "note"
+      },
+      "derivation": "note is not declared. A null value does not make it absent."
+    },
+    "WRK-B02": {
+      "outcome": {
+        "kind": "error",
+        "code": "unknown_field",
+        "field": "Last_Progress_At_S"
+      },
+      "derivation": "Names are compared exactly."
+    },
+    "WRK-B03": {
+      "outcome": {
+        "kind": "error",
+        "code": "unknown_field",
+        "field": "\uff5a"
+      },
+      "derivation": "U+FF5A comes before U+1F600 by code point."
+    },
+    "WRK-B04": {
+      "outcome": {
+        "kind": "error",
+        "code": "unknown_field",
+        "field": "Note"
+      },
+      "derivation": "N is U+004E and n is U+006E."
+    },
+    "WRK-B05": {
+      "outcome": {
+        "kind": "error",
+        "code": "unknown_field",
+        "field": "id"
+      },
+      "derivation": "Undeclared fields are step 1. The error rules are step 3."
+    },
+    "WRK-B06": {
+      "outcome": {
+        "kind": "error",
+        "code": "out_of_range",
+        "field": "total_units"
+      },
+      "derivation": "total_units is declared before reported_state. 0 is below 1."
+    },
+    "WRK-B07": {
+      "outcome": {
+        "kind": "error",
+        "code": "null_not_allowed",
+        "field": "started_at_s"
+      },
+      "derivation": "started_at_s is declared before deadline_s."
+    },
+    "WRK-B08": {
+      "outcome": {
+        "kind": "error",
+        "code": "wrong_type",
+        "field": "now_s"
+      },
+      "derivation": "now_s is declared first."
+    },
+    "WRK-B09": {
+      "outcome": {
+        "kind": "error",
+        "code": "value_not_allowed",
+        "field": "reported_state"
+      },
+      "derivation": "The allowed values are compared case-sensitively."
+    },
+    "WRK-B10": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "status": "unknown",
+          "percent_complete": 25,
+          "seconds_to_deadline": 1699
+        }
+      },
+      "derivation": "last_progress_at_s is absent, which comes before stalled. 1 of 4 is 25%. 2000 - 301 = 1699."
+    },
+    "WRK-B11": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "status": "unknown",
+          "percent_complete": 25,
+          "seconds_to_deadline": 3600
+        }
+      },
+      "derivation": "Absent, so unknown, however long ago the start was. 7200 - 3600 = 3600."
+    },
+    "WRK-B12": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "status": "stalled",
+          "percent_complete": 25,
+          "seconds_to_deadline": 1699
+        }
+      },
+      "derivation": "Null means since the start: 301 - 0 = 301 > 300."
+    },
+    "WRK-B13": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "status": "on_track",
+          "percent_complete": 25,
+          "seconds_to_deadline": 1700
+        }
+      },
+      "derivation": "300 - 0 = 300 is not more than 300. 2000 - 300 = 1700."
+    },
+    "WRK-B14": {
+      "outcome": {
+        "kind": "error",
+        "code": "completed_exceeds_total"
+      },
+      "derivation": "5 > 4 is checked before the order of the moments."
+    },
+    "WRK-B15": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "status": "overdue",
+          "percent_complete": 25,
+          "seconds_to_deadline": -1
+        }
+      },
+      "derivation": "2001 > 2000, and overdue comes before paused and unknown."
+    },
+    "WRK-B16": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "status": "completed",
+          "percent_complete": 100,
+          "seconds_to_deadline": -500
+        }
+      },
+      "derivation": "4 of 4 comes first. 2000 - 2500 = -500."
+    },
+    "WRK-B17": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "status": "on_track",
+          "percent_complete": 99,
+          "seconds_to_deadline": 1000
+        }
+      },
+      "derivation": "99.9999999% rounds down to 99. Gap 1000 - 900 = 100 <= 300."
+    }
+  }
+}

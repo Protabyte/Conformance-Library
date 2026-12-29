@@ -1,0 +1,183 @@
+{
+  "format": "protabyte.fixtures/v0.1",
+  "id": "worker-progress-wide-numbers-and-invariants-20261224",
+  "capability": {
+    "id": "synthetic.worker-progress",
+    "version": "1.0.0"
+  },
+  "cases": [
+    {
+      "id": "WRK-A01",
+      "title": "Deadline more than 2^31 seconds ahead",
+      "requirements": [
+        "WRK-005",
+        "WRK-006"
+      ],
+      "input": {
+        "now_s": 1000,
+        "started_at_s": 1000,
+        "deadline_s": 3000001000,
+        "last_progress_at_s": 1000,
+        "completed_units": 1,
+        "total_units": 100,
+        "stall_after_s": 300,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-A02",
+      "title": "Deadline more than 2^32 seconds ago",
+      "requirements": [
+        "WRK-005",
+        "WRK-006"
+      ],
+      "input": {
+        "now_s": 9000000000,
+        "started_at_s": 0,
+        "deadline_s": 1000,
+        "last_progress_at_s": 9000000000,
+        "completed_units": 1,
+        "total_units": 2,
+        "stall_after_s": 300,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-A03",
+      "title": "No progress for exactly 2^32 seconds",
+      "requirements": [
+        "WRK-005",
+        "WRK-006"
+      ],
+      "input": {
+        "now_s": 4294967296,
+        "started_at_s": 0,
+        "deadline_s": 10000000000,
+        "last_progress_at_s": 0,
+        "completed_units": 0,
+        "total_units": 1,
+        "stall_after_s": 300,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-A04",
+      "title": "29 of 100",
+      "requirements": [
+        "WRK-004"
+      ],
+      "input": {
+        "now_s": 1010,
+        "started_at_s": 1000,
+        "deadline_s": 2000,
+        "last_progress_at_s": 1005,
+        "completed_units": 29,
+        "total_units": 100,
+        "stall_after_s": 300,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-A05",
+      "title": "57 of 100",
+      "requirements": [
+        "WRK-004"
+      ],
+      "input": {
+        "now_s": 1010,
+        "started_at_s": 1000,
+        "deadline_s": 2000,
+        "last_progress_at_s": 1005,
+        "completed_units": 57,
+        "total_units": 100,
+        "stall_after_s": 300,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-A06",
+      "title": "580 of 1000",
+      "requirements": [
+        "WRK-004"
+      ],
+      "input": {
+        "now_s": 1010,
+        "started_at_s": 1000,
+        "deadline_s": 2000,
+        "last_progress_at_s": 1005,
+        "completed_units": 580,
+        "total_units": 1000,
+        "stall_after_s": 300,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-A07",
+      "title": "A hundred times the finished units is more than 2^32",
+      "requirements": [
+        "WRK-004"
+      ],
+      "input": {
+        "now_s": 1010,
+        "started_at_s": 1000,
+        "deadline_s": 2000,
+        "last_progress_at_s": 1005,
+        "completed_units": 50000000,
+        "total_units": 1000000000,
+        "stall_after_s": 300,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-A08",
+      "title": "No evidence, at the very start",
+      "requirements": [
+        "WRK-006",
+        "WRK-007"
+      ],
+      "input": {
+        "now_s": 1000,
+        "started_at_s": 1000,
+        "deadline_s": 2000,
+        "completed_units": 0,
+        "total_units": 5,
+        "stall_after_s": 300,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-A09",
+      "title": "No evidence, long after the start",
+      "requirements": [
+        "WRK-006",
+        "WRK-007"
+      ],
+      "input": {
+        "now_s": 50000000,
+        "started_at_s": 0,
+        "deadline_s": 60000000,
+        "completed_units": 3,
+        "total_units": 10,
+        "stall_after_s": 300,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-A10",
+      "title": "No evidence, at the moment of the deadline",
+      "requirements": [
+        "WRK-006",
+        "WRK-007"
+      ],
+      "input": {
+        "now_s": 2000,
+        "started_at_s": 1000,
+        "deadline_s": 2000,
+        "completed_units": 99,
+        "total_units": 100,
+        "stall_after_s": 300,
+        "reported_state": "running"
+      }
+    }
+  ]
+}

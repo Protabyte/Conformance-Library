@@ -1,0 +1,8 @@
+{
+  "format": "protabyte.roles/v0.1",
+  "specifier": "Claude, author session",
+  "verifierAuthor": "Claude, author session",
+  "modelLineage": [
+    { "role": "specifier", "family": "Claude", "provider": "Anthropic", "sharedContextWith": ["oracleAuthor", "implementer of the reference evaluators", "author of the verifier and its checks"] }
+  ]
+}

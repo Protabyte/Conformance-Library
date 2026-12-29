@@ -1,0 +1,61 @@
+{
+  "format": "protabyte.fixtures/v0.1",
+  "id": "sales-line-normalization-wide-numbers-and-invariants-20261224",
+  "capability": {
+    "id": "synthetic.sales-line-normalization",
+    "version": "1.0.0"
+  },
+  "cases": [
+    {
+      "id": "LINE-A01",
+      "title": "Gross amount of exactly 2^32",
+      "requirements": [
+        "LINE-003",
+        "LINE-005"
+      ],
+      "input": {
+        "units": 65536,
+        "unit_price_cents": 65536
+      }
+    },
+    {
+      "id": "LINE-A02",
+      "title": "Discount of 2^32 leaves one cent",
+      "requirements": [
+        "LINE-004",
+        "LINE-005"
+      ],
+      "input": {
+        "units": 1,
+        "unit_price_cents": 4294967297,
+        "discount_cents": 4294967296
+      }
+    },
+    {
+      "id": "LINE-A03",
+      "title": "Discount one more than a gross amount of 2^32",
+      "requirements": [
+        "LINE-004"
+      ],
+      "input": {
+        "units": 65536,
+        "unit_price_cents": 65536,
+        "discount_cents": 4294967297
+      }
+    },
+    {
+      "id": "LINE-A04",
+      "title": "Large odd product just below the largest amount",
+      "requirements": [
+        "LINE-003",
+        "LINE-005",
+        "LINE-006"
+      ],
+      "input": {
+        "units": 94906265,
+        "unit_price_cents": 94906265,
+        "discount_cents": 1
+      }
+    }
+  ]
+}

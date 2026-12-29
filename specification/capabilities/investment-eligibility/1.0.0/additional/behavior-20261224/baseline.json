@@ -1,0 +1,31 @@
+{
+  "format": "protabyte.baseline/v0.1",
+  "capability": {
+    "id": "synthetic.investment-eligibility",
+    "version": "1.0.0"
+  },
+  "digests": {
+    "specification": "3c07ac23d2d9d1c2ba13c86d4ebbf4b20f438f2f7f37a4a0666c6acd7cdd29b7",
+    "fixtures": "c069c98ae877b08960c4dd0df77c8cb19e937b1d9f20943490bd730fffd4c183",
+    "oracle": "f580b41d7e658a4af7b5424dc899935944923041bf8095ac1e6402671239ae06"
+  },
+  "requiredCases": [
+    "INV-B01",
+    "INV-B02",
+    "INV-B03",
+    "INV-B04",
+    "INV-B05",
+    "INV-B06",
+    "INV-B07",
+    "INV-B08",
+    "INV-B09",
+    "INV-B10",
+    "INV-B11",
+    "INV-B12",
+    "INV-B13"
+  ],
+  "review": {
+    "status": "not-reviewed",
+    "reviewer": null
+  }
+}

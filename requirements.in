@@ -1,0 +1,4 @@
+cel-expr-python==0.1.4
+PyYAML==6.0.5
+jsonschema==4.26.0
+gherkin-official==43.1.2

@@ -1,0 +1,30 @@
+{
+  "format": "protabyte.baseline/v0.1",
+  "capability": {
+    "id": "synthetic.sales-line-normalization",
+    "version": "1.0.0"
+  },
+  "digests": {
+    "specification": "10401a022c315a79a218d0a77872d2f1f8e3bae4fd11eb44b24ba8803977c69f",
+    "fixtures": "b545bad669ba84e1141f53cdc73996a372a37ac9665fbc52b1ff6e89b7de6bd1",
+    "oracle": "8e9ec6eb786810b642106c3a4c6899004a4bcc8f5b8b37d1947d2934a999cf05"
+  },
+  "requiredCases": [
+    "LINE-D01",
+    "LINE-D02",
+    "LINE-D03",
+    "LINE-D04",
+    "LINE-D05",
+    "LINE-D06",
+    "LINE-D07",
+    "LINE-D08",
+    "LINE-D09",
+    "LINE-D10",
+    "LINE-D11",
+    "LINE-D12"
+  ],
+  "review": {
+    "status": "not-reviewed",
+    "reviewer": null
+  }
+}

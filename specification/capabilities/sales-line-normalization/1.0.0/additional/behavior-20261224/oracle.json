@@ -1,0 +1,130 @@
+{
+  "format": "protabyte.oracle/v0.1",
+  "id": "sales-line-normalization-behavior-20261224-hand-derived",
+  "capability": {
+    "id": "synthetic.sales-line-normalization",
+    "version": "1.0.0"
+  },
+  "fixtures": "sales-line-normalization-behavior-20261224",
+  "method": "Worked out by hand from the requirement statements and PROFILE.md on 2026-12-24, before any implementation was run on them. The second independent review had named kinds of wrong programs that still passed. The reviewer's programs and cases were not seen.",
+  "author": "The AI session that also wrote the specification, the original cases, both reference evaluators and the verifier",
+  "expected": {
+    "LINE-B01": {
+      "outcome": {
+        "kind": "error",
+        "code": "unknown_field",
+        "field": "note"
+      },
+      "derivation": "note is not declared. A null value does not make it absent."
+    },
+    "LINE-B02": {
+      "outcome": {
+        "kind": "error",
+        "code": "unknown_field",
+        "field": "Units"
+      },
+      "derivation": "Names are compared exactly. PROFILE.md gives this example."
+    },
+    "LINE-B03": {
+      "outcome": {
+        "kind": "error",
+        "code": "unknown_field",
+        "field": "\uff5a"
+      },
+      "derivation": "U+FF5A comes before U+1F600 by code point."
+    },
+    "LINE-B04": {
+      "outcome": {
+        "kind": "error",
+        "code": "unknown_field",
+        "field": "B"
+      },
+      "derivation": "B is U+0042 and b is U+0062."
+    },
+    "LINE-B05": {
+      "outcome": {
+        "kind": "error",
+        "code": "unknown_field",
+        "field": "total"
+      },
+      "derivation": "Undeclared fields are step 1. The error rules are step 3."
+    },
+    "LINE-B06": {
+      "outcome": {
+        "kind": "error",
+        "code": "out_of_range",
+        "field": "units"
+      },
+      "derivation": "units is declared first, and all its checks come before those of unit_price_cents. -1 is below 0."
+    },
+    "LINE-B07": {
+      "outcome": {
+        "kind": "error",
+        "code": "wrong_type",
+        "field": "unit_price_cents"
+      },
+      "derivation": "unit_price_cents is declared before discount_cents."
+    },
+    "LINE-B08": {
+      "outcome": {
+        "kind": "error",
+        "code": "numeric_overflow"
+      },
+      "derivation": "2^32 x 2^32 = 2^64, far above the largest amount. In 64 bits it would come out as 0."
+    },
+    "LINE-B09": {
+      "outcome": {
+        "kind": "error",
+        "code": "numeric_overflow"
+      },
+      "derivation": "(2^32 + 1) x 2^32 = 2^64 + 2^32. In 64 bits it would come out as 2^32, an ordinary amount. The discount of 5 is smaller than the true amount."
+    },
+    "LINE-B10": {
+      "outcome": {
+        "kind": "error",
+        "code": "numeric_overflow"
+      },
+      "derivation": "3037000500^2 = 9223372037000250000, which is above 2^63 = 9223372036854775808. In signed 64 bits it would come out negative."
+    },
+    "LINE-B11": {
+      "outcome": {
+        "kind": "error",
+        "code": "numeric_overflow"
+      },
+      "derivation": "About 8.1 x 10^31."
+    },
+    "LINE-B12": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "units_status": "counted",
+          "gross_cents": 2499875,
+          "net_cents": 2399875
+        }
+      },
+      "derivation": "125 x 19999 = 125 x 20000 - 125 = 2499875. Less 100000 is 2399875."
+    },
+    "LINE-B13": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "units_status": "counted",
+          "gross_cents": 0,
+          "net_cents": 0
+        }
+      },
+      "derivation": "7 units are positive, so counted. 7 x 0 = 0."
+    },
+    "LINE-B14": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "units_status": "withheld",
+          "gross_cents": null,
+          "net_cents": null
+        }
+      },
+      "derivation": "The quantity is null, so the discount is not compared, and both amounts are null."
+    }
+  }
+}

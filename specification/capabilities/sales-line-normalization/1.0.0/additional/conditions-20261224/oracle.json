@@ -1,0 +1,141 @@
+{
+  "format": "protabyte.oracle/v0.1",
+  "id": "sales-line-normalization-conditions-20261224-hand-derived",
+  "capability": {
+    "id": "synthetic.sales-line-normalization",
+    "version": "1.0.0"
+  },
+  "fixtures": "sales-line-normalization-conditions-20261224",
+  "method": "Worked out by hand from the requirement statements and PROFILE.md on 2026-12-24, before any implementation was run on them. The third independent review had named requirements where some wrong programs pass by chance. The reviewer's programs and cases were not seen. The conditions were combined from the statements.",
+  "author": "The AI session that also wrote the specification, the original cases, both reference evaluators and the first verifier",
+  "expected": {
+    "LINE-D01": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "units_status": "counted",
+          "gross_cents": 250,
+          "net_cents": 50
+        }
+      },
+      "derivation": "1 x 250 = 250. 250 - 200 = 50."
+    },
+    "LINE-D02": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "units_status": "counted",
+          "gross_cents": 300,
+          "net_cents": 1
+        }
+      },
+      "derivation": "150 x 2 = 300. 300 - 299 = 1."
+    },
+    "LINE-D03": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "units_status": "counted",
+          "gross_cents": 3000000000,
+          "net_cents": 1
+        }
+      },
+      "derivation": "100000 x 30000 = 3000000000. Less 2999999999 leaves 1."
+    },
+    "LINE-D04": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "units_status": "counted",
+          "gross_cents": 84,
+          "net_cents": 84
+        }
+      },
+      "derivation": "12 x 7 = 84. A discount of 0 changes nothing."
+    },
+    "LINE-D05": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "units_status": "counted",
+          "gross_cents": 5000000000,
+          "net_cents": 5000000000
+        }
+      },
+      "derivation": "1000 x 5000000 = 5000000000. An absent discount leaves it unchanged."
+    },
+    "LINE-D06": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "units_status": "counted",
+          "gross_cents": 5000000000,
+          "net_cents": 0
+        }
+      },
+      "derivation": "A discount equal to the gross amount is acceptable, and leaves 0."
+    },
+    "LINE-D07": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "units_status": "counted",
+          "gross_cents": 100,
+          "net_cents": 0
+        }
+      },
+      "derivation": "100 x 1 = 100. 100 - 100 = 0."
+    },
+    "LINE-D08": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "units_status": "counted",
+          "gross_cents": 9000000000000000,
+          "net_cents": 8999999999999999
+        }
+      },
+      "derivation": "3 x 3000000000000000 = 9000000000000000, which is less than 9007199254740991. Less 1."
+    },
+    "LINE-D09": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "units_status": "counted",
+          "gross_cents": 105,
+          "net_cents": 52
+        }
+      },
+      "derivation": "7 x 15 = 105. 105 - 53 = 52."
+    },
+    "LINE-D10": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "units_status": "counted",
+          "gross_cents": 100,
+          "net_cents": 99
+        }
+      },
+      "derivation": "100 - 1 = 99."
+    },
+    "LINE-D11": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "units_status": "counted",
+          "gross_cents": 0,
+          "net_cents": 0
+        }
+      },
+      "derivation": "The quantity is positive, so counted. 250 x 0 = 0. The discount is not larger than 0."
+    },
+    "LINE-D12": {
+      "outcome": {
+        "kind": "error",
+        "code": "discount_exceeds_gross"
+      },
+      "derivation": "40 x 25 = 1000, and 1001 is larger."
+    }
+  }
+}

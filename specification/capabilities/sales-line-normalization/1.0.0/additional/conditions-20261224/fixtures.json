@@ -1,0 +1,196 @@
+{
+  "format": "protabyte.fixtures/v0.1",
+  "id": "sales-line-normalization-conditions-20261224",
+  "capability": {
+    "id": "synthetic.sales-line-normalization",
+    "version": "1.0.0"
+  },
+  "cases": [
+    {
+      "id": "LINE-D01",
+      "title": "One unit, a discount of more than half",
+      "requirements": [
+        "LINE-002",
+        "LINE-003",
+        "LINE-004",
+        "LINE-005",
+        "LINE-007"
+      ],
+      "input": {
+        "units": 1,
+        "unit_price_cents": 250,
+        "discount_cents": 200
+      }
+    },
+    {
+      "id": "LINE-D02",
+      "title": "150 units, a discount of one cent less than all of it",
+      "requirements": [
+        "LINE-002",
+        "LINE-003",
+        "LINE-004",
+        "LINE-005",
+        "LINE-007"
+      ],
+      "input": {
+        "units": 150,
+        "unit_price_cents": 2,
+        "discount_cents": 299
+      }
+    },
+    {
+      "id": "LINE-D03",
+      "title": "An amount above 2^31, a discount of one cent less than all of it",
+      "requirements": [
+        "LINE-002",
+        "LINE-003",
+        "LINE-004",
+        "LINE-005",
+        "LINE-007"
+      ],
+      "input": {
+        "units": 100000,
+        "unit_price_cents": 30000,
+        "discount_cents": 2999999999
+      }
+    },
+    {
+      "id": "LINE-D04",
+      "title": "A dozen units, a discount of zero",
+      "requirements": [
+        "LINE-002",
+        "LINE-003",
+        "LINE-004",
+        "LINE-005",
+        "LINE-007"
+      ],
+      "input": {
+        "units": 12,
+        "unit_price_cents": 7,
+        "discount_cents": 0
+      }
+    },
+    {
+      "id": "LINE-D05",
+      "title": "1000 units, an amount above 2^32, no discount",
+      "requirements": [
+        "LINE-002",
+        "LINE-003",
+        "LINE-005",
+        "LINE-007"
+      ],
+      "input": {
+        "units": 1000,
+        "unit_price_cents": 5000000
+      }
+    },
+    {
+      "id": "LINE-D06",
+      "title": "1000 units, an amount above 2^32, all of it discounted",
+      "requirements": [
+        "LINE-002",
+        "LINE-003",
+        "LINE-004",
+        "LINE-005",
+        "LINE-007"
+      ],
+      "input": {
+        "units": 1000,
+        "unit_price_cents": 5000000,
+        "discount_cents": 5000000000
+      }
+    },
+    {
+      "id": "LINE-D07",
+      "title": "100 units at one cent, all of it discounted",
+      "requirements": [
+        "LINE-002",
+        "LINE-003",
+        "LINE-004",
+        "LINE-005",
+        "LINE-007"
+      ],
+      "input": {
+        "units": 100,
+        "unit_price_cents": 1,
+        "discount_cents": 100
+      }
+    },
+    {
+      "id": "LINE-D08",
+      "title": "Three units, an amount just under the largest one, a discount of one cent",
+      "requirements": [
+        "LINE-002",
+        "LINE-003",
+        "LINE-004",
+        "LINE-005",
+        "LINE-007"
+      ],
+      "input": {
+        "units": 3,
+        "unit_price_cents": 3000000000000000,
+        "discount_cents": 1
+      }
+    },
+    {
+      "id": "LINE-D09",
+      "title": "Seven units, a discount of just over half",
+      "requirements": [
+        "LINE-002",
+        "LINE-003",
+        "LINE-004",
+        "LINE-005",
+        "LINE-007"
+      ],
+      "input": {
+        "units": 7,
+        "unit_price_cents": 15,
+        "discount_cents": 53
+      }
+    },
+    {
+      "id": "LINE-D10",
+      "title": "One unit, a discount of one cent",
+      "requirements": [
+        "LINE-002",
+        "LINE-003",
+        "LINE-004",
+        "LINE-005",
+        "LINE-007"
+      ],
+      "input": {
+        "units": 1,
+        "unit_price_cents": 100,
+        "discount_cents": 1
+      }
+    },
+    {
+      "id": "LINE-D11",
+      "title": "250 free units, a discount of zero",
+      "requirements": [
+        "LINE-002",
+        "LINE-003",
+        "LINE-004",
+        "LINE-005",
+        "LINE-007"
+      ],
+      "input": {
+        "units": 250,
+        "unit_price_cents": 0,
+        "discount_cents": 0
+      }
+    },
+    {
+      "id": "LINE-D12",
+      "title": "40 units, a discount of one cent too much",
+      "requirements": [
+        "LINE-004"
+      ],
+      "input": {
+        "units": 40,
+        "unit_price_cents": 25,
+        "discount_cents": 1001
+      }
+    }
+  ]
+}

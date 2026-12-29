@@ -1,0 +1,543 @@
+{
+  "format": "protabyte.fixtures/v0.1",
+  "id": "worker-progress-conditions-20261224",
+  "capability": {
+    "id": "synthetic.worker-progress",
+    "version": "1.0.0"
+  },
+  "cases": [
+    {
+      "id": "WRK-D01",
+      "title": "No evidence, idle for longer than a limit of one hour",
+      "requirements": [
+        "WRK-004",
+        "WRK-005",
+        "WRK-006",
+        "WRK-007",
+        "WRK-008"
+      ],
+      "input": {
+        "now_s": 10000,
+        "started_at_s": 1000,
+        "deadline_s": 20000,
+        "completed_units": 1,
+        "total_units": 4,
+        "stall_after_s": 3600,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-D02",
+      "title": "No evidence, idle for longer than a limit of two days",
+      "requirements": [
+        "WRK-004",
+        "WRK-005",
+        "WRK-006",
+        "WRK-007",
+        "WRK-008"
+      ],
+      "input": {
+        "now_s": 345600,
+        "started_at_s": 0,
+        "deadline_s": 432000,
+        "completed_units": 2,
+        "total_units": 5,
+        "stall_after_s": 172800,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-D03",
+      "title": "No evidence, idle for longer than a limit of one week, at a present-day clock time",
+      "requirements": [
+        "WRK-004",
+        "WRK-005",
+        "WRK-006",
+        "WRK-007",
+        "WRK-008"
+      ],
+      "input": {
+        "now_s": 1750700000,
+        "started_at_s": 1750000000,
+        "deadline_s": 1751000000,
+        "completed_units": 3,
+        "total_units": 8,
+        "stall_after_s": 604800,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-D04",
+      "title": "No evidence, one second over a limit of one minute, at a present-day clock time",
+      "requirements": [
+        "WRK-004",
+        "WRK-005",
+        "WRK-006",
+        "WRK-007",
+        "WRK-008"
+      ],
+      "input": {
+        "now_s": 1750000061,
+        "started_at_s": 1750000000,
+        "deadline_s": 1750003600,
+        "completed_units": 7,
+        "total_units": 1000,
+        "stall_after_s": 60,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-D05",
+      "title": "No evidence, one second over the longest limit, exactly at the deadline",
+      "requirements": [
+        "WRK-004",
+        "WRK-005",
+        "WRK-006",
+        "WRK-007",
+        "WRK-008"
+      ],
+      "input": {
+        "now_s": 3592001,
+        "started_at_s": 1000000,
+        "deadline_s": 3592001,
+        "completed_units": 1,
+        "total_units": 2,
+        "stall_after_s": 2592000,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-D06",
+      "title": "No evidence, idle for exactly the limit",
+      "requirements": [
+        "WRK-004",
+        "WRK-005",
+        "WRK-006",
+        "WRK-007",
+        "WRK-008"
+      ],
+      "input": {
+        "now_s": 4100,
+        "started_at_s": 500,
+        "deadline_s": 4101,
+        "completed_units": 9,
+        "total_units": 10,
+        "stall_after_s": 3600,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-D07",
+      "title": "No evidence, one second under a limit of one day, nothing done",
+      "requirements": [
+        "WRK-004",
+        "WRK-005",
+        "WRK-006",
+        "WRK-007",
+        "WRK-008"
+      ],
+      "input": {
+        "now_s": 86399,
+        "started_at_s": 0,
+        "deadline_s": 100000,
+        "completed_units": 0,
+        "total_units": 3,
+        "stall_after_s": 86400,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-D08",
+      "title": "No evidence, at the moment of the start",
+      "requirements": [
+        "WRK-004",
+        "WRK-005",
+        "WRK-006",
+        "WRK-007",
+        "WRK-008"
+      ],
+      "input": {
+        "now_s": 1750000000,
+        "started_at_s": 1750000000,
+        "deadline_s": 1750086400,
+        "completed_units": 0,
+        "total_units": 1,
+        "stall_after_s": 86400,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-D09",
+      "title": "No evidence, the smallest limit and a single unit, exactly at the deadline",
+      "requirements": [
+        "WRK-004",
+        "WRK-005",
+        "WRK-006",
+        "WRK-007",
+        "WRK-008"
+      ],
+      "input": {
+        "now_s": 50000,
+        "started_at_s": 0,
+        "deadline_s": 50000,
+        "completed_units": 0,
+        "total_units": 1,
+        "stall_after_s": 1,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-D10",
+      "title": "No evidence, one unit short of the largest total",
+      "requirements": [
+        "WRK-004",
+        "WRK-005",
+        "WRK-006",
+        "WRK-007",
+        "WRK-008"
+      ],
+      "input": {
+        "now_s": 9000,
+        "started_at_s": 2000,
+        "deadline_s": 9001,
+        "completed_units": 999999999,
+        "total_units": 1000000000,
+        "stall_after_s": 3000,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-D11",
+      "title": "Progress looked for and not seen, idle for longer than a limit of one hour",
+      "requirements": [
+        "WRK-004",
+        "WRK-005",
+        "WRK-006",
+        "WRK-008"
+      ],
+      "input": {
+        "now_s": 10000,
+        "started_at_s": 1000,
+        "deadline_s": 20000,
+        "last_progress_at_s": null,
+        "completed_units": 1,
+        "total_units": 4,
+        "stall_after_s": 3600,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-D12",
+      "title": "Progress at the start only, longer ago than a limit of one week",
+      "requirements": [
+        "WRK-004",
+        "WRK-005",
+        "WRK-006",
+        "WRK-008"
+      ],
+      "input": {
+        "now_s": 1750700000,
+        "started_at_s": 1750000000,
+        "deadline_s": 1751000000,
+        "last_progress_at_s": 1750000000,
+        "completed_units": 3,
+        "total_units": 8,
+        "stall_after_s": 604800,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-D13",
+      "title": "Progress looked for and not seen, idle for exactly the longest limit",
+      "requirements": [
+        "WRK-004",
+        "WRK-005",
+        "WRK-006",
+        "WRK-008"
+      ],
+      "input": {
+        "now_s": 3592000,
+        "started_at_s": 1000000,
+        "deadline_s": 3592000,
+        "last_progress_at_s": null,
+        "completed_units": 1,
+        "total_units": 2,
+        "stall_after_s": 2592000,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-D14",
+      "title": "No evidence, paused, idle for longer than a limit of one week",
+      "requirements": [
+        "WRK-004",
+        "WRK-005",
+        "WRK-006",
+        "WRK-007",
+        "WRK-008"
+      ],
+      "input": {
+        "now_s": 1750700000,
+        "started_at_s": 1750000000,
+        "deadline_s": 1751000000,
+        "completed_units": 3,
+        "total_units": 8,
+        "stall_after_s": 604800,
+        "reported_state": "paused"
+      }
+    },
+    {
+      "id": "WRK-D15",
+      "title": "No evidence, one second late, idle for longer than the limit",
+      "requirements": [
+        "WRK-004",
+        "WRK-005",
+        "WRK-006",
+        "WRK-007",
+        "WRK-008"
+      ],
+      "input": {
+        "now_s": 10001,
+        "started_at_s": 1000,
+        "deadline_s": 10000,
+        "completed_units": 1,
+        "total_units": 4,
+        "stall_after_s": 3600,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-D16",
+      "title": "No evidence, finished, idle for longer than the limit",
+      "requirements": [
+        "WRK-004",
+        "WRK-005",
+        "WRK-006",
+        "WRK-007",
+        "WRK-008"
+      ],
+      "input": {
+        "now_s": 1750700000,
+        "started_at_s": 1750000000,
+        "deadline_s": 1751000000,
+        "completed_units": 8,
+        "total_units": 8,
+        "stall_after_s": 604800,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-D17",
+      "title": "One unit too many of a large total, no evidence",
+      "requirements": [
+        "WRK-002"
+      ],
+      "input": {
+        "now_s": 1000,
+        "started_at_s": 0,
+        "deadline_s": 2000,
+        "completed_units": 1000000,
+        "total_units": 999999,
+        "stall_after_s": 300,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-D18",
+      "title": "A thousand million units of one, paused",
+      "requirements": [
+        "WRK-002"
+      ],
+      "input": {
+        "now_s": 1000,
+        "started_at_s": 0,
+        "deadline_s": 2000,
+        "last_progress_at_s": null,
+        "completed_units": 1000000000,
+        "total_units": 1,
+        "stall_after_s": 300,
+        "reported_state": "paused"
+      }
+    },
+    {
+      "id": "WRK-D19",
+      "title": "One unit too many of one hundred, after the deadline",
+      "requirements": [
+        "WRK-002"
+      ],
+      "input": {
+        "now_s": 3000,
+        "started_at_s": 0,
+        "deadline_s": 2000,
+        "last_progress_at_s": 2900,
+        "completed_units": 101,
+        "total_units": 100,
+        "stall_after_s": 300,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-D20",
+      "title": "One unit too many of nearly the largest total",
+      "requirements": [
+        "WRK-002"
+      ],
+      "input": {
+        "now_s": 1000,
+        "started_at_s": 0,
+        "deadline_s": 2000,
+        "last_progress_at_s": 900,
+        "completed_units": 1000000000,
+        "total_units": 999999999,
+        "stall_after_s": 300,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-D21",
+      "title": "Progress one second before the start, paused, at a present-day clock time",
+      "requirements": [
+        "WRK-003"
+      ],
+      "input": {
+        "now_s": 1750000100,
+        "started_at_s": 1750000000,
+        "deadline_s": 1750003600,
+        "last_progress_at_s": 1749999999,
+        "completed_units": 1,
+        "total_units": 4,
+        "stall_after_s": 300,
+        "reported_state": "paused"
+      }
+    },
+    {
+      "id": "WRK-D22",
+      "title": "Progress one second after now, every unit finished",
+      "requirements": [
+        "WRK-003"
+      ],
+      "input": {
+        "now_s": 1750000100,
+        "started_at_s": 1750000000,
+        "deadline_s": 1750003600,
+        "last_progress_at_s": 1750000101,
+        "completed_units": 4,
+        "total_units": 4,
+        "stall_after_s": 300,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-D23",
+      "title": "The deadline one second before the start, no evidence",
+      "requirements": [
+        "WRK-003"
+      ],
+      "input": {
+        "now_s": 1750000100,
+        "started_at_s": 1750000000,
+        "deadline_s": 1749999999,
+        "completed_units": 1,
+        "total_units": 4,
+        "stall_after_s": 300,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-D24",
+      "title": "Now one second before the start, no evidence, paused",
+      "requirements": [
+        "WRK-003"
+      ],
+      "input": {
+        "now_s": 1750000000,
+        "started_at_s": 1750000001,
+        "deadline_s": 1750003600,
+        "completed_units": 1,
+        "total_units": 4,
+        "stall_after_s": 300,
+        "reported_state": "paused"
+      }
+    },
+    {
+      "id": "WRK-D25",
+      "title": "298 of 300 units, paused",
+      "requirements": [
+        "WRK-004",
+        "WRK-005",
+        "WRK-006",
+        "WRK-008"
+      ],
+      "input": {
+        "now_s": 1000,
+        "started_at_s": 0,
+        "deadline_s": 2000,
+        "last_progress_at_s": 900,
+        "completed_units": 298,
+        "total_units": 300,
+        "stall_after_s": 300,
+        "reported_state": "paused"
+      }
+    },
+    {
+      "id": "WRK-D26",
+      "title": "569 of 1000 units, paused, progress not seen",
+      "requirements": [
+        "WRK-004",
+        "WRK-005",
+        "WRK-006",
+        "WRK-008"
+      ],
+      "input": {
+        "now_s": 1000,
+        "started_at_s": 0,
+        "deadline_s": 2000,
+        "last_progress_at_s": null,
+        "completed_units": 569,
+        "total_units": 1000,
+        "stall_after_s": 300,
+        "reported_state": "paused"
+      }
+    },
+    {
+      "id": "WRK-D27",
+      "title": "A third of 999999999 units",
+      "requirements": [
+        "WRK-004",
+        "WRK-005",
+        "WRK-006",
+        "WRK-008"
+      ],
+      "input": {
+        "now_s": 1000,
+        "started_at_s": 0,
+        "deadline_s": 2000,
+        "last_progress_at_s": 900,
+        "completed_units": 333333333,
+        "total_units": 999999999,
+        "stall_after_s": 300,
+        "reported_state": "running"
+      }
+    },
+    {
+      "id": "WRK-D28",
+      "title": "290000 of 1000000 units, idle for exactly the limit",
+      "requirements": [
+        "WRK-004",
+        "WRK-005",
+        "WRK-006",
+        "WRK-008"
+      ],
+      "input": {
+        "now_s": 1000,
+        "started_at_s": 0,
+        "deadline_s": 2000,
+        "last_progress_at_s": 700,
+        "completed_units": 290000,
+        "total_units": 1000000,
+        "stall_after_s": 300,
+        "reported_state": "running"
+      }
+    }
+  ]
+}

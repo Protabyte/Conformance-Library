@@ -1,0 +1,53 @@
+{
+  "format": "protabyte.baseline/v0.1",
+  "capability": {
+    "id": "synthetic.sales-line-normalization",
+    "version": "1.0.0"
+  },
+  "digests": {
+    "specification": "10401a022c315a79a218d0a77872d2f1f8e3bae4fd11eb44b24ba8803977c69f",
+    "fixtures": "3ce28fdd3a515b02f9dfdabce5fea3f3815d80612884b4d55ff5971b3ded7b4c",
+    "oracle": "a4862a008795ceeed8f9c88220a9bd72d83727303f53f88e113133c498b3824f"
+  },
+  "requiredCases": [
+    "LINE-C01",
+    "LINE-C02",
+    "LINE-C03",
+    "LINE-C04",
+    "LINE-C05",
+    "LINE-C06",
+    "LINE-C07",
+    "LINE-C08",
+    "LINE-C09",
+    "LINE-C10",
+    "LINE-C11",
+    "LINE-C12",
+    "LINE-C13",
+    "LINE-C14",
+    "LINE-C15",
+    "LINE-C16",
+    "LINE-C17",
+    "LINE-C18",
+    "LINE-C19",
+    "LINE-C20",
+    "LINE-C21",
+    "LINE-C22",
+    "LINE-C23",
+    "LINE-C24",
+    "LINE-C25",
+    "LINE-C26",
+    "LINE-C27",
+    "LINE-C28",
+    "LINE-C29",
+    "LINE-C30",
+    "LINE-C31",
+    "LINE-C32",
+    "LINE-C33",
+    "LINE-C34",
+    "LINE-C35"
+  ],
+  "review": {
+    "status": "not-reviewed",
+    "reviewer": null
+  }
+}

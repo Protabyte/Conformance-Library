@@ -1,0 +1,57 @@
+{
+  "format": "protabyte.baseline/v0.1",
+  "capability": {
+    "id": "synthetic.investment-eligibility",
+    "version": "1.0.0"
+  },
+  "digests": {
+    "specification": "3c07ac23d2d9d1c2ba13c86d4ebbf4b20f438f2f7f37a4a0666c6acd7cdd29b7",
+    "fixtures": "2b79a1bbb9444e96c5daa1ffce183513ed0e1fa5b911babe5a8591c5251f0dec",
+    "oracle": "8f9f846b4138d3dcfee58950041a3090dc45d354871128a6a473558bf59a4596"
+  },
+  "requiredCases": [
+    "INV-C01",
+    "INV-C02",
+    "INV-C03",
+    "INV-C04",
+    "INV-C05",
+    "INV-C06",
+    "INV-C07",
+    "INV-C08",
+    "INV-C09",
+    "INV-C10",
+    "INV-C11",
+    "INV-C12",
+    "INV-C13",
+    "INV-C14",
+    "INV-C15",
+    "INV-C16",
+    "INV-C17",
+    "INV-C18",
+    "INV-C19",
+    "INV-C20",
+    "INV-C21",
+    "INV-C22",
+    "INV-C23",
+    "INV-C24",
+    "INV-C25",
+    "INV-C26",
+    "INV-C27",
+    "INV-C28",
+    "INV-C29",
+    "INV-C30",
+    "INV-C31",
+    "INV-C32",
+    "INV-C33",
+    "INV-C34",
+    "INV-C35",
+    "INV-C36",
+    "INV-C37",
+    "INV-C38",
+    "INV-C39"
+  ],
+  "review": {
+    "status": "not-reviewed",
+    "reviewer": null
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "format": "protabyte.fixtures/v0.1",
+  "id": "sales-line-normalization-behavior-20261224",
+  "capability": {
+    "id": "synthetic.sales-line-normalization",
+    "version": "1.0.0"
+  },
+  "cases": [
+    {
+      "id": "LINE-B01",
+      "title": "An undeclared field that is null",
+      "requirements": [
+        "LINE-001"
+      ],
+      "input": {
+        "units": 3,
+        "unit_price_cents": 500,
+        "note": null
+      }
+    },
+    {
+      "id": "LINE-B02",
+      "title": "An undeclared field that differs from an optional one in case only",
+      "requirements": [
+        "LINE-001"
+      ],
+      "input": {
+        "unit_price_cents": 500,
+        "Units": 3
+      }
+    },
+    {
+      "id": "LINE-B03",
+      "title": "Two undeclared fields on both sides of the surrogates",
+      "requirements": [
+        "LINE-001"
+      ],
+      "input": {
+        "\ud83d\ude00": null,
+        "\uff5a": null,
+        "units": 3,
+        "unit_price_cents": 500
+      }
+    },
+    {
+      "id": "LINE-B04",
+      "title": "Two undeclared fields, the later one sent first",
+      "requirements": [
+        "LINE-001"
+      ],
+      "input": {
+        "b": 1,
+        "B": 1,
+        "units": 3,
+        "unit_price_cents": 500
+      }
+    },
+    {
+      "id": "LINE-B05",
+      "title": "An undeclared field and a discount that is too large",
+      "requirements": [
+        "LINE-001"
+      ],
+      "input": {
+        "units": 1,
+        "unit_price_cents": 5,
+        "discount_cents": 10,
+        "total": 0
+      }
+    },
+    {
+      "id": "LINE-B06",
+      "title": "The quantity is negative and the price is absent",
+      "requirements": [
+        "LINE-001"
+      ],
+      "input": {
+        "units": -1
+      }
+    },
+    {
+      "id": "LINE-B07",
+      "title": "The price has the wrong type and the discount is null",
+      "requirements": [
+        "LINE-001"
+      ],
+      "input": {
+        "units": 1,
+        "unit_price_cents": "5",
+        "discount_cents": null
+      }
+    },
+    {
+      "id": "LINE-B08",
+      "title": "The amount is a multiple of 2^64",
+      "requirements": [
+        "LINE-006"
+      ],
+      "input": {
+        "units": 4294967296,
+        "unit_price_cents": 4294967296
+      }
+    },
+    {
+      "id": "LINE-B09",
+      "title": "The amount is just above 2^64",
+      "requirements": [
+        "LINE-006"
+      ],
+      "input": {
+        "units": 4294967297,
+        "unit_price_cents": 4294967296,
+        "discount_cents": 5
+      }
+    },
+    {
+      "id": "LINE-B10",
+      "title": "The amount is between 2^63 and 2^64",
+      "requirements": [
+        "LINE-006"
+      ],
+      "input": {
+        "units": 3037000500,
+        "unit_price_cents": 3037000500
+      }
+    },
+    {
+      "id": "LINE-B11",
+      "title": "Both numbers are the largest ones",
+      "requirements": [
+        "LINE-006"
+      ],
+      "input": {
+        "units": 9007199254740991,
+        "unit_price_cents": 9007199254740991
+      }
+    },
+    {
+      "id": "LINE-B12",
+      "title": "A middling amount with a discount",
+      "requirements": [
+        "LINE-003",
+        "LINE-005"
+      ],
+      "input": {
+        "units": 125,
+        "unit_price_cents": 19999,
+        "discount_cents": 100000
+      }
+    },
+    {
+      "id": "LINE-B13",
+      "title": "A free item with units",
+      "requirements": [
+        "LINE-002",
+        "LINE-003"
+      ],
+      "input": {
+        "units": 7,
+        "unit_price_cents": 0
+      }
+    },
+    {
+      "id": "LINE-B14",
+      "title": "Unknown quantity with a discount and a price of zero",
+      "requirements": [
+        "LINE-004",
+        "LINE-005"
+      ],
+      "input": {
+        "units": null,
+        "unit_price_cents": 0,
+        "discount_cents": 1
+      }
+    }
+  ]
+}

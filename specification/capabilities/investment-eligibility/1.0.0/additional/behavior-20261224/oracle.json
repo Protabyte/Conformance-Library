@@ -1,0 +1,132 @@
+{
+  "format": "protabyte.oracle/v0.1",
+  "id": "investment-eligibility-behavior-20261224-hand-derived",
+  "capability": {
+    "id": "synthetic.investment-eligibility",
+    "version": "1.0.0"
+  },
+  "fixtures": "investment-eligibility-behavior-20261224",
+  "method": "Worked out by hand from the requirement statements and PROFILE.md on 2026-12-24, before any implementation was run on them. The second independent review had named kinds of wrong programs that still passed. The reviewer's programs and cases were not seen.",
+  "author": "The AI session that also wrote the specification, the original cases, both reference evaluators and the verifier",
+  "expected": {
+    "INV-B01": {
+      "outcome": {
+        "kind": "error",
+        "code": "unknown_field",
+        "field": "note"
+      },
+      "derivation": "note is not declared. A null value does not make it absent, because absent and null are different facts."
+    },
+    "INV-B02": {
+      "outcome": {
+        "kind": "error",
+        "code": "unknown_field",
+        "field": "Budget_Cents"
+      },
+      "derivation": "Names are compared exactly, so Budget_Cents is not declared."
+    },
+    "INV-B03": {
+      "outcome": {
+        "kind": "error",
+        "code": "unknown_field",
+        "field": "\uff5a"
+      },
+      "derivation": "Code point order: U+FF5A comes before U+1F600. In UTF-16 units it would be the other way round, because U+1F600 starts with D83D."
+    },
+    "INV-B04": {
+      "outcome": {
+        "kind": "error",
+        "code": "unknown_field",
+        "field": "Z"
+      },
+      "derivation": "Z is U+005A and a is U+0061, so Z comes first, whatever the order in the request."
+    },
+    "INV-B05": {
+      "outcome": {
+        "kind": "error",
+        "code": "unknown_field",
+        "field": "extra"
+      },
+      "derivation": "Undeclared fields are step 1. The absent cost is step 2."
+    },
+    "INV-B06": {
+      "outcome": {
+        "kind": "error",
+        "code": "out_of_range",
+        "field": "cost_cents"
+      },
+      "derivation": "All checks for cost_cents come before any check for monthly_return_cents. 0 is below 1."
+    },
+    "INV-B07": {
+      "outcome": {
+        "kind": "error",
+        "code": "wrong_type",
+        "field": "cost_cents"
+      },
+      "derivation": "Declared order: cost_cents is first."
+    },
+    "INV-B08": {
+      "outcome": {
+        "kind": "error",
+        "code": "null_not_allowed",
+        "field": "budget_cents"
+      },
+      "derivation": "Declared order: budget_cents comes before max_payback_months."
+    },
+    "INV-B09": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "eligible": false,
+          "payback_months": 2,
+          "reason": "over_budget"
+        }
+      },
+      "derivation": "2500000 > 2499999, so over the budget. 2 x 1250000 = 2500000, so two months."
+    },
+    "INV-B10": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "eligible": false,
+          "payback_months": 74,
+          "reason": "payback_too_long"
+        }
+      },
+      "derivation": "73 x 100000 = 7300000 is one cent short, so 74 months. 74 > 73. 7300001 <= 9000000."
+    },
+    "INV-B11": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "eligible": false,
+          "payback_months": 500,
+          "reason": "over_budget"
+        }
+      },
+      "derivation": "50000 > 49999 is checked first. 500 x 100 = 50000, so 500 months, and 500 > 499 as well."
+    },
+    "INV-B12": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "eligible": false,
+          "payback_months": null,
+          "reason": "over_budget"
+        }
+      },
+      "derivation": "The budget is checked first. No return, so no payback period."
+    },
+    "INV-B13": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "eligible": false,
+          "payback_months": 100000000000,
+          "reason": "payback_too_long"
+        }
+      },
+      "derivation": "One cent a month takes 100000000000 months, more than 600."
+    }
+  }
+}

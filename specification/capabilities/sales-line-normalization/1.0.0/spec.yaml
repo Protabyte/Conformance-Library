@@ -1,0 +1,121 @@
+format: protabyte.specification/v0.1
+id: synthetic.sales-line-normalization
+version: 1.0.0
+title: Sales line normalization
+summary: >-
+  Turns one raw sales line into gross and net amounts without confusing an
+  unknown quantity with a quantity of zero. Synthetic example. All money is in
+  integer cents.
+
+inputs:
+  - name: units
+    type: int
+    description: >-
+      Units sold. Absent means the source did not supply a figure. Null means the
+      source withheld it.
+    optional: true
+    nullable: true
+    min: 0
+    max: 9007199254740991
+  - name: unit_price_cents
+    type: int
+    description: Price of one unit.
+    min: 0
+    max: 9007199254740991
+  - name: discount_cents
+    type: int
+    description: Discount on the whole line. Absent means there was no discount.
+    optional: true
+    min: 0
+    max: 9007199254740991
+
+outputs:
+  - name: units_status
+    type: string
+    description: What is known about the quantity.
+    enum: [not_supplied, withheld, zero, counted]
+  - name: gross_cents
+    type: int
+    description: Amount before discount, or null if the quantity is unknown.
+    nullable: true
+    min: 0
+    max: 9007199254740991
+  - name: net_cents
+    type: int
+    description: Amount after discount, or null if the quantity is unknown.
+    nullable: true
+    min: 0
+    max: 9007199254740991
+
+errors:
+  - code: discount_exceeds_gross
+    description: The discount is larger than the known gross amount.
+
+requirements:
+  - id: LINE-001
+    statement: >-
+      Inputs must match their declared presence, type and range. units may be
+      absent or null. discount_cents may be absent but not null. unit_price_cents
+      is required.
+    rule:
+      profile: input-validation
+
+  - id: LINE-002
+    statement: >-
+      units_status is not_supplied when units is absent, withheld when it is null,
+      zero when it is 0, and counted when it is positive.
+    rule:
+      output: units_status
+      value: >-
+        !has(input.units) ? 'not_supplied' :
+        input.units == null ? 'withheld' :
+        input.units == 0 ? 'zero' : 'counted'
+
+  - id: LINE-003
+    statement: >-
+      The gross amount is units times unit price. If the quantity is absent or
+      null, the gross amount is null. It is never reported as zero in that case.
+    rule:
+      output: gross_cents
+      value: >-
+        !has(input.units) || input.units == null ? null :
+        input.units * input.unit_price_cents
+
+  - id: LINE-004
+    statement: >-
+      If the quantity is known and the discount is larger than the gross amount,
+      the line is rejected with discount_exceeds_gross. A discount equal to the
+      gross amount is acceptable. If the quantity is unknown, the discount is not
+      compared.
+    rule:
+      error: discount_exceeds_gross
+      when: >-
+        has(input.units) && input.units != null && has(input.discount_cents)
+        && input.discount_cents > input.units * input.unit_price_cents
+
+  - id: LINE-005
+    statement: >-
+      The net amount is the gross amount less the discount. An absent discount
+      leaves the gross amount unchanged. If the gross amount is null, the net
+      amount is null.
+    rule:
+      output: net_cents
+      value: >-
+        !has(input.units) || input.units == null ? null :
+        has(input.discount_cents)
+        ? input.units * input.unit_price_cents - input.discount_cents
+        : input.units * input.unit_price_cents
+
+  - id: LINE-006
+    statement: >-
+      If the gross amount is larger than 9007199254740991, the line is rejected
+      with numeric_overflow. Amounts never wrap, round or clamp.
+    rule:
+      profile: checked-arithmetic
+
+  - id: LINE-007
+    statement: The gross amount is known exactly when units_status is zero or counted.
+    rule:
+      assert: >-
+        (output.units_status == 'zero' || output.units_status == 'counted')
+        == (output.gross_cents != null)

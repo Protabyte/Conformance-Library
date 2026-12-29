@@ -1,0 +1,11 @@
+.venv/
+.wheels/
+.packages/
+bin/
+obj/
+out/
+__pycache__/
+*.pyc
+.DS_Store
+qualification/work/
+.tools/

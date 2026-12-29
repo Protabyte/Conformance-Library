@@ -1,0 +1,9 @@
+{
+  "format": "protabyte.implementation/v0.1",
+  "id": "protabyte-reference-python",
+  "version": "0.1.0",
+  "command": ["{python}", "-m", "protabyte_specification", "evaluate", "{specification}"],
+  "identify": ["{python}", "-m", "protabyte_specification", "identify"],
+  "artifacts": ["protabyte_specification/*.py", "../../specification/schema/specification.schema.json"],
+  "dependencyLocks": ["../../requirements.lock"]
+}

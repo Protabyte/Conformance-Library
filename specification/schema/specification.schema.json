@@ -1,0 +1,110 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Protabyte.Specification v0.1 (private draft)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "id", "version", "title", "summary", "inputs", "outputs", "errors", "requirements"],
+  "properties": {
+    "format": { "enum": ["protabyte.specification/v0.1"] },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9]*([.-][a-z0-9]+)*$" },
+    "version": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" },
+    "title": { "type": "string", "minLength": 1 },
+    "summary": { "type": "string", "minLength": 1 },
+    "inputs": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/inputField" } },
+    "outputs": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/outputField" } },
+    "errors": { "type": "array", "items": { "$ref": "#/definitions/error" } },
+    "requirements": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/requirement" } }
+  },
+  "definitions": {
+    "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "code": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "safeInteger": { "type": "integer", "minimum": -9007199254740991, "maximum": 9007199254740991 },
+    "enum": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+    "expression": { "type": "string", "minLength": 1, "maxLength": 2000 },
+    "inputField": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false, "required": ["name", "type", "description"],
+          "properties": {
+            "name": { "$ref": "#/definitions/name" }, "type": { "enum": ["bool"] }, "description": { "type": "string", "minLength": 1 },
+            "optional": { "type": "boolean" }, "nullable": { "type": "boolean" }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["name", "type", "description", "min", "max"],
+          "properties": {
+            "name": { "$ref": "#/definitions/name" }, "type": { "enum": ["int"] }, "description": { "type": "string", "minLength": 1 },
+            "optional": { "type": "boolean" }, "nullable": { "type": "boolean" },
+            "min": { "$ref": "#/definitions/safeInteger" }, "max": { "$ref": "#/definitions/safeInteger" }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["name", "type", "description", "enum"],
+          "properties": {
+            "name": { "$ref": "#/definitions/name" }, "type": { "enum": ["string"] }, "description": { "type": "string", "minLength": 1 },
+            "optional": { "type": "boolean" }, "nullable": { "type": "boolean" },
+            "enum": { "$ref": "#/definitions/enum" }
+          }
+        }
+      ]
+    },
+    "outputField": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false, "required": ["name", "type", "description"],
+          "properties": {
+            "name": { "$ref": "#/definitions/name" }, "type": { "enum": ["bool"] }, "description": { "type": "string", "minLength": 1 },
+            "nullable": { "type": "boolean" }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["name", "type", "description", "min", "max"],
+          "properties": {
+            "name": { "$ref": "#/definitions/name" }, "type": { "enum": ["int"] }, "description": { "type": "string", "minLength": 1 },
+            "nullable": { "type": "boolean" },
+            "min": { "$ref": "#/definitions/safeInteger" }, "max": { "$ref": "#/definitions/safeInteger" }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["name", "type", "description", "enum"],
+          "properties": {
+            "name": { "$ref": "#/definitions/name" }, "type": { "enum": ["string"] }, "description": { "type": "string", "minLength": 1 },
+            "nullable": { "type": "boolean" },
+            "enum": { "$ref": "#/definitions/enum" }
+          }
+        }
+      ]
+    },
+    "error": {
+      "type": "object", "additionalProperties": false, "required": ["code", "description"],
+      "properties": { "code": { "$ref": "#/definitions/code" }, "description": { "type": "string", "minLength": 1 } }
+    },
+    "requirement": {
+      "type": "object", "additionalProperties": false, "required": ["id", "statement", "rule"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Z][A-Z0-9]*-[0-9]{3}$" },
+        "statement": { "type": "string", "minLength": 1 },
+        "rule": {
+          "oneOf": [
+            {
+              "type": "object", "additionalProperties": false, "required": ["profile"],
+              "properties": { "profile": { "enum": ["input-validation", "checked-arithmetic"] } }
+            },
+            {
+              "type": "object", "additionalProperties": false, "required": ["error", "when"],
+              "properties": { "error": { "$ref": "#/definitions/code" }, "when": { "$ref": "#/definitions/expression" } }
+            },
+            {
+              "type": "object", "additionalProperties": false, "required": ["output", "value"],
+              "properties": { "output": { "$ref": "#/definitions/name" }, "value": { "$ref": "#/definitions/expression" } }
+            },
+            {
+              "type": "object", "additionalProperties": false, "required": ["assert"],
+              "properties": { "assert": { "$ref": "#/definitions/expression" } }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

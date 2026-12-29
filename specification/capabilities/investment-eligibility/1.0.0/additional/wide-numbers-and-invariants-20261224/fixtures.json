@@ -1,0 +1,82 @@
+{
+  "format": "protabyte.fixtures/v0.1",
+  "id": "investment-eligibility-wide-numbers-and-invariants-20261224",
+  "capability": {
+    "id": "synthetic.investment-eligibility",
+    "version": "1.0.0"
+  },
+  "cases": [
+    {
+      "id": "INV-A01",
+      "title": "Largest cost, one over the budget, recovered in a month",
+      "requirements": [
+        "INV-004",
+        "INV-005"
+      ],
+      "input": {
+        "cost_cents": 100000000000,
+        "monthly_return_cents": 100000000000,
+        "budget_cents": 99999999999,
+        "max_payback_months": 600
+      }
+    },
+    {
+      "id": "INV-A02",
+      "title": "Over the budget by exactly 2^32",
+      "requirements": [
+        "INV-004",
+        "INV-005"
+      ],
+      "input": {
+        "cost_cents": 5000000000,
+        "monthly_return_cents": 2500000000,
+        "budget_cents": 705032704,
+        "max_payback_months": 12
+      }
+    },
+    {
+      "id": "INV-A03",
+      "title": "Amounts above 2^32, too long by one month",
+      "requirements": [
+        "INV-002",
+        "INV-003",
+        "INV-004"
+      ],
+      "input": {
+        "cost_cents": 4294967297,
+        "monthly_return_cents": 1000000000,
+        "budget_cents": 4294967297,
+        "max_payback_months": 4
+      }
+    },
+    {
+      "id": "INV-A04",
+      "title": "Over the budget by one, above 2^32",
+      "requirements": [
+        "INV-004",
+        "INV-005"
+      ],
+      "input": {
+        "cost_cents": 4294967297,
+        "monthly_return_cents": 4294967297,
+        "budget_cents": 4294967296,
+        "max_payback_months": 600
+      }
+    },
+    {
+      "id": "INV-A05",
+      "title": "Amounts above 2^32, every limit met exactly",
+      "requirements": [
+        "INV-002",
+        "INV-003",
+        "INV-004"
+      ],
+      "input": {
+        "cost_cents": 6000000000,
+        "monthly_return_cents": 10000000,
+        "budget_cents": 6000000000,
+        "max_payback_months": 600
+      }
+    }
+  ]
+}

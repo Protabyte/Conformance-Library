@@ -1,0 +1,289 @@
+{
+  "format": "protabyte.oracle/v0.1",
+  "id": "worker-progress-conditions-20261224-hand-derived",
+  "capability": {
+    "id": "synthetic.worker-progress",
+    "version": "1.0.0"
+  },
+  "fixtures": "worker-progress-conditions-20261224",
+  "method": "Worked out by hand from the requirement statements and PROFILE.md on 2026-12-24, before any implementation was run on them. The third independent review had named requirements where some wrong programs pass by chance. The reviewer's programs and cases were not seen. The conditions were combined from the statements.",
+  "author": "The AI session that also wrote the specification, the original cases, both reference evaluators and the first verifier",
+  "expected": {
+    "WRK-D01": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "status": "unknown",
+          "percent_complete": 25,
+          "seconds_to_deadline": 10000
+        }
+      },
+      "derivation": "Not finished, not past the deadline, not paused, and last_progress_at_s is absent, so unknown comes before any look at the limit. 100/4 = 25. 20000 - 10000 = 10000."
+    },
+    "WRK-D02": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "status": "unknown",
+          "percent_complete": 40,
+          "seconds_to_deadline": 86400
+        }
+      },
+      "derivation": "Absent evidence gives unknown, whatever the limit is. 200/5 = 40. 432000 - 345600 = 86400."
+    },
+    "WRK-D03": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "status": "unknown",
+          "percent_complete": 37,
+          "seconds_to_deadline": 300000
+        }
+      },
+      "derivation": "Absent evidence gives unknown. 300/8 = 37.5, rounded down 37. 1000000 - 700000 = 300000."
+    },
+    "WRK-D04": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "status": "unknown",
+          "percent_complete": 0,
+          "seconds_to_deadline": 3539
+        }
+      },
+      "derivation": "Absent evidence gives unknown. 700/1000 is less than 1, rounded down 0. 3600 - 61 = 3539."
+    },
+    "WRK-D05": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "status": "unknown",
+          "percent_complete": 50,
+          "seconds_to_deadline": 0
+        }
+      },
+      "derivation": "At the deadline is not overdue. Absent evidence gives unknown. 100/2 = 50. No time is left, so 0."
+    },
+    "WRK-D06": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "status": "unknown",
+          "percent_complete": 90,
+          "seconds_to_deadline": 1
+        }
+      },
+      "derivation": "4100 - 500 = 3600, which is the limit, but the evidence is absent, so unknown. 900/10 = 90. 4101 - 4100 = 1."
+    },
+    "WRK-D07": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "status": "unknown",
+          "percent_complete": 0,
+          "seconds_to_deadline": 13601
+        }
+      },
+      "derivation": "Within the limit it is still not on_track without evidence. 0/3 = 0. 100000 - 86399 = 13601."
+    },
+    "WRK-D08": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "status": "unknown",
+          "percent_complete": 0,
+          "seconds_to_deadline": 86400
+        }
+      },
+      "derivation": "Equal times are acceptable. Absent evidence gives unknown. 0 of 1 is 0."
+    },
+    "WRK-D09": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "status": "unknown",
+          "percent_complete": 0,
+          "seconds_to_deadline": 0
+        }
+      },
+      "derivation": "Not past the deadline. Absent evidence gives unknown. 0 of 1 is 0. 50000 - 50000 = 0."
+    },
+    "WRK-D10": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "status": "unknown",
+          "percent_complete": 99,
+          "seconds_to_deadline": 1
+        }
+      },
+      "derivation": "One unit is missing, so not completed. Absent evidence gives unknown. 99.9999999 rounded down is 99. 9001 - 9000 = 1."
+    },
+    "WRK-D11": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "status": "stalled",
+          "percent_complete": 25,
+          "seconds_to_deadline": 10000
+        }
+      },
+      "derivation": "Null counts from the start: 10000 - 1000 = 9000, more than 3600, so stalled. 100/4 = 25."
+    },
+    "WRK-D12": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "status": "stalled",
+          "percent_complete": 37,
+          "seconds_to_deadline": 300000
+        }
+      },
+      "derivation": "700000 seconds since the last progress is more than 604800, so stalled. 37.5 rounded down is 37."
+    },
+    "WRK-D13": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "status": "on_track",
+          "percent_complete": 50,
+          "seconds_to_deadline": 0
+        }
+      },
+      "derivation": "3592000 - 1000000 = 2592000, exactly the limit, which is not stalled. At the deadline is not overdue."
+    },
+    "WRK-D14": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "status": "paused",
+          "percent_complete": 37,
+          "seconds_to_deadline": 300000
+        }
+      },
+      "derivation": "paused is checked before unknown. 37.5 rounded down is 37."
+    },
+    "WRK-D15": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "status": "overdue",
+          "percent_complete": 25,
+          "seconds_to_deadline": -1
+        }
+      },
+      "derivation": "Later than the deadline, so overdue, which is checked before the evidence. 10000 - 10001 = -1."
+    },
+    "WRK-D16": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "status": "completed",
+          "percent_complete": 100,
+          "seconds_to_deadline": 300000
+        }
+      },
+      "derivation": "Every unit is finished, so completed and 100."
+    },
+    "WRK-D17": {
+      "outcome": {
+        "kind": "error",
+        "code": "completed_exceeds_total"
+      },
+      "derivation": "1000000 is greater than 999999. The times are in order."
+    },
+    "WRK-D18": {
+      "outcome": {
+        "kind": "error",
+        "code": "completed_exceeds_total"
+      },
+      "derivation": "1000000000 is greater than 1. The reported state does not matter."
+    },
+    "WRK-D19": {
+      "outcome": {
+        "kind": "error",
+        "code": "completed_exceeds_total"
+      },
+      "derivation": "101 is greater than 100. An error comes before any status."
+    },
+    "WRK-D20": {
+      "outcome": {
+        "kind": "error",
+        "code": "completed_exceeds_total"
+      },
+      "derivation": "1000000000 is greater than 999999999."
+    },
+    "WRK-D21": {
+      "outcome": {
+        "kind": "error",
+        "code": "observation_out_of_order"
+      },
+      "derivation": "The last progress is before the start."
+    },
+    "WRK-D22": {
+      "outcome": {
+        "kind": "error",
+        "code": "observation_out_of_order"
+      },
+      "derivation": "The last progress is after now. An error comes before any status."
+    },
+    "WRK-D23": {
+      "outcome": {
+        "kind": "error",
+        "code": "observation_out_of_order"
+      },
+      "derivation": "The deadline is before the start, which is an error and not overdue."
+    },
+    "WRK-D24": {
+      "outcome": {
+        "kind": "error",
+        "code": "observation_out_of_order"
+      },
+      "derivation": "Now is before the start."
+    },
+    "WRK-D25": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "status": "paused",
+          "percent_complete": 99,
+          "seconds_to_deadline": 1000
+        }
+      },
+      "derivation": "29800/300 = 99.33, rounded down 99. Not finished, not late, and it reports paused."
+    },
+    "WRK-D26": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "status": "paused",
+          "percent_complete": 56,
+          "seconds_to_deadline": 1000
+        }
+      },
+      "derivation": "56.9 rounded down is 56. paused is checked before the gap of 1000 seconds."
+    },
+    "WRK-D27": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "status": "on_track",
+          "percent_complete": 33,
+          "seconds_to_deadline": 1000
+        }
+      },
+      "derivation": "3 x 333333333 = 999999999, so the share is 33.33, rounded down 33. The gap is 100, within 300."
+    },
+    "WRK-D28": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "status": "on_track",
+          "percent_complete": 29,
+          "seconds_to_deadline": 1000
+        }
+      },
+      "derivation": "29000000/1000000 = 29 exactly. The gap is 300, which is the limit and not stalled."
+    }
+  }
+}

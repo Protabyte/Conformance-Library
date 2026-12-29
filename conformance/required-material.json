@@ -1,0 +1,49 @@
+{
+  "format": "protabyte.required-material/v0.2",
+  "capabilities": {
+    "synthetic.investment-eligibility 1.0.0": {
+      "suiteVersion": "1.1.0",
+      "material": "52653694f32c5a4a9b7921b6b2000cb10ddc0e58b10704373628abb1066fadf7",
+      "sets": [
+        "original",
+        "behavior-20261224",
+        "wide-numbers-and-invariants-20261224"
+      ],
+      "fixedInputs": 1285,
+      "statementChecks": "e53209d8a9ef139a0badf64a0d6dd59118adef2bad2ad5c7a7a4f2ddb9a66661",
+      "specJsonIsDerivedFrom": {
+        "spec.yaml": "93330d4961f4f42e351a3fda59a2b8735412fd25f2f0186280573c532ebeda63"
+      }
+    },
+    "synthetic.sales-line-normalization 1.0.0": {
+      "suiteVersion": "1.1.0",
+      "material": "b6e2d995d187872f51ea9f3fb97ea7b5bf88a9cbb932aeea3f0b8ed2515453e5",
+      "sets": [
+        "original",
+        "behavior-20261224",
+        "conditions-20261224",
+        "wide-numbers-and-invariants-20261224"
+      ],
+      "fixedInputs": 1149,
+      "statementChecks": "6f554db372b8ff5f74812f0d7a897193dd84120a2b74b6e61f82a46dd6681b1e",
+      "specJsonIsDerivedFrom": {
+        "spec.yaml": "85d0dcbce8c30d88af36fff106160b705f214ce40455bce9af925d0669195a7b"
+      }
+    },
+    "synthetic.worker-progress 1.0.0": {
+      "suiteVersion": "1.1.0",
+      "material": "65ed81461391d9f4a49425addac60ac2d6cd286c594a0ce0f3ce5f9235dfa1fb",
+      "sets": [
+        "original",
+        "behavior-20261224",
+        "conditions-20261224",
+        "wide-numbers-and-invariants-20261224"
+      ],
+      "fixedInputs": 3118,
+      "statementChecks": "1046a90280eea137679a20707456faec6bfd29c17b5d6d735c32b67185628dff",
+      "specJsonIsDerivedFrom": {
+        "spec.yaml": "41e2006f5a64492c00abe5dfa31e56e2e43817b34efaf24d5b96d3661f378621"
+      }
+    }
+  }
+}

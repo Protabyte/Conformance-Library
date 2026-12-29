@@ -1,0 +1,101 @@
+format: protabyte.specification/v0.1
+id: synthetic.investment-eligibility
+version: 1.0.0
+title: Investment eligibility
+summary: >-
+  Decides whether a proposed purchase is eligible, given a budget and a maximum
+  payback period. Synthetic example. All money is in integer cents.
+
+inputs:
+  - name: cost_cents
+    type: int
+    description: Purchase cost.
+    min: 1
+    max: 100000000000
+  - name: monthly_return_cents
+    type: int
+    description: Expected net return per month. Negative means the purchase loses money.
+    min: -100000000000
+    max: 100000000000
+  - name: budget_cents
+    type: int
+    description: Money available for this purchase.
+    min: 0
+    max: 100000000000
+  - name: max_payback_months
+    type: int
+    description: Longest acceptable payback period.
+    min: 1
+    max: 600
+
+outputs:
+  - name: eligible
+    type: bool
+    description: Whether the purchase meets every constraint.
+  - name: payback_months
+    type: int
+    description: Whole months needed to recover the cost, or null if it is never recovered.
+    nullable: true
+    min: 1
+    max: 100000000000
+  - name: reason
+    type: string
+    description: The first constraint that failed, or eligible.
+    enum: [eligible, over_budget, no_positive_return, payback_too_long]
+
+errors: []
+
+requirements:
+  - id: INV-001
+    statement: >-
+      Every input is required and must be a non-null integer within its declared
+      range. Anything else is rejected with an input error.
+    rule:
+      profile: input-validation
+
+  - id: INV-002
+    statement: >-
+      The payback period is the smallest whole number of months whose total
+      return is at least the cost. A partly used month counts as a whole month.
+      If the monthly return is zero or negative, the payback period is null.
+    rule:
+      output: payback_months
+      value: >-
+        input.monthly_return_cents <= 0 ? null :
+        (input.cost_cents + input.monthly_return_cents - 1) / input.monthly_return_cents
+
+  - id: INV-003
+    statement: >-
+      A purchase is eligible only if all three hold: the cost is no more than the
+      budget, the monthly return is positive, and the payback period is no longer
+      than the maximum. Meeting a limit exactly is acceptable.
+    rule:
+      output: eligible
+      value: >-
+        input.cost_cents <= input.budget_cents
+        && input.monthly_return_cents > 0
+        && (input.cost_cents + input.monthly_return_cents - 1) / input.monthly_return_cents
+        <= input.max_payback_months
+
+  - id: INV-004
+    statement: >-
+      The reason names the first failed constraint, checked in this order:
+      over_budget, no_positive_return, payback_too_long. If none failed, the
+      reason is eligible.
+    rule:
+      output: reason
+      value: >-
+        input.cost_cents > input.budget_cents ? 'over_budget' :
+        input.monthly_return_cents <= 0 ? 'no_positive_return' :
+        (input.cost_cents + input.monthly_return_cents - 1) / input.monthly_return_cents
+        > input.max_payback_months ? 'payback_too_long' : 'eligible'
+
+  - id: INV-005
+    statement: A purchase that costs more than the budget is never eligible.
+    rule:
+      assert: input.cost_cents <= input.budget_cents || !output.eligible
+
+  - id: INV-006
+    statement: The purchase is eligible exactly when the reason is eligible.
+    rule:
+      assert: output.eligible == (output.reason == 'eligible')

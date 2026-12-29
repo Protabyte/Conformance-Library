@@ -1,0 +1,46 @@
+{
+  "format": "protabyte.baseline/v0.1",
+  "capability": {
+    "id": "synthetic.worker-progress",
+    "version": "1.0.0"
+  },
+  "digests": {
+    "specification": "02afb6804348e1344bda1fd9a9d0bdbe9b483bdd67d85e460573bdd38b0f04a0",
+    "fixtures": "e957af279cd5aac7e22263bae97cfccfe16a2dacfd46b0a19f173d4b8a274473",
+    "oracle": "aacb9d5de6fd7cf59264c87fd11d8569312ca8b41c6b094db891a52c0628e6f8"
+  },
+  "requiredCases": [
+    "WRK-D01",
+    "WRK-D02",
+    "WRK-D03",
+    "WRK-D04",
+    "WRK-D05",
+    "WRK-D06",
+    "WRK-D07",
+    "WRK-D08",
+    "WRK-D09",
+    "WRK-D10",
+    "WRK-D11",
+    "WRK-D12",
+    "WRK-D13",
+    "WRK-D14",
+    "WRK-D15",
+    "WRK-D16",
+    "WRK-D17",
+    "WRK-D18",
+    "WRK-D19",
+    "WRK-D20",
+    "WRK-D21",
+    "WRK-D22",
+    "WRK-D23",
+    "WRK-D24",
+    "WRK-D25",
+    "WRK-D26",
+    "WRK-D27",
+    "WRK-D28"
+  ],
+  "review": {
+    "status": "not-reviewed",
+    "reviewer": null
+  }
+}

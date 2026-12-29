@@ -1,0 +1,53 @@
+{
+  "format": "protabyte.oracle/v0.1",
+  "id": "sales-line-normalization-wide-numbers-and-invariants-20261224-hand-derived",
+  "capability": {
+    "id": "synthetic.sales-line-normalization",
+    "version": "1.0.0"
+  },
+  "fixtures": "sales-line-normalization-wide-numbers-and-invariants-20261224",
+  "method": "Worked out by hand from the requirement statements on 2026-12-24, before any implementation was run on them. The independent review had named two defect classes (results cut to 32 bits, and a percentage taken from a fraction) and two weakly tested requirements. The reviewer's cases were not seen.",
+  "author": "The AI session that also wrote the specification, the original cases, both reference evaluators and the verifier",
+  "expected": {
+    "LINE-A01": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "units_status": "counted",
+          "gross_cents": 4294967296,
+          "net_cents": 4294967296
+        }
+      },
+      "derivation": "65536 x 65536 = 4294967296. No discount."
+    },
+    "LINE-A02": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "units_status": "counted",
+          "gross_cents": 4294967297,
+          "net_cents": 1
+        }
+      },
+      "derivation": "4294967297 - 4294967296 = 1."
+    },
+    "LINE-A03": {
+      "outcome": {
+        "kind": "error",
+        "code": "discount_exceeds_gross"
+      },
+      "derivation": "4294967297 > 4294967296."
+    },
+    "LINE-A04": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "units_status": "counted",
+          "gross_cents": 9007199136250225,
+          "net_cents": 9007199136250224
+        }
+      },
+      "derivation": "94906265 x 94906265 = 9007199136250225, which is below 9007199254740991. Minus 1 is 9007199136250224."
+    }
+  }
+}

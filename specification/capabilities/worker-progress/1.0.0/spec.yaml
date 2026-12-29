@@ -1,0 +1,152 @@
+format: protabyte.specification/v0.1
+id: synthetic.worker-progress
+version: 1.0.0
+title: Worker progress and deadline check
+summary: >-
+  Classifies one observation of a background worker. Synthetic example. The
+  caller supplies the clock, so the same observation always gives the same
+  answer. All times are whole seconds since a common origin.
+
+inputs:
+  - name: now_s
+    type: int
+    description: When the observation was taken.
+    min: 0
+    max: 100000000000
+  - name: started_at_s
+    type: int
+    description: When the worker started.
+    min: 0
+    max: 100000000000
+  - name: deadline_s
+    type: int
+    description: When the work is due.
+    min: 0
+    max: 100000000000
+  - name: last_progress_at_s
+    type: int
+    description: >-
+      When progress was last seen. Null means the observer looked and saw no
+      progress yet. Absent means the observer has no evidence either way.
+    optional: true
+    nullable: true
+    min: 0
+    max: 100000000000
+  - name: completed_units
+    type: int
+    description: Units of work finished.
+    min: 0
+    max: 1000000000
+  - name: total_units
+    type: int
+    description: Units of work in total.
+    min: 1
+    max: 1000000000
+  - name: stall_after_s
+    type: int
+    description: Longest acceptable gap without progress.
+    min: 1
+    max: 2592000
+  - name: reported_state
+    type: string
+    description: What the worker says about itself.
+    enum: [running, paused]
+
+outputs:
+  - name: status
+    type: string
+    description: Classification of the worker.
+    enum: [completed, overdue, paused, unknown, stalled, on_track]
+  - name: percent_complete
+    type: int
+    description: Completed share, rounded down.
+    min: 0
+    max: 100
+  - name: seconds_to_deadline
+    type: int
+    description: Time left. Negative once the deadline has passed.
+    min: -100000000000
+    max: 100000000000
+
+errors:
+  - code: completed_exceeds_total
+    description: More units are finished than exist.
+  - code: observation_out_of_order
+    description: The observation's times contradict each other.
+
+requirements:
+  - id: WRK-001
+    statement: >-
+      Inputs must match their declared presence, type, range and allowed values.
+      Only last_progress_at_s may be absent or null.
+    rule:
+      profile: input-validation
+
+  - id: WRK-002
+    statement: >-
+      If completed_units is greater than total_units, the observation is rejected
+      with completed_exceeds_total. This is checked before WRK-003.
+    rule:
+      error: completed_exceeds_total
+      when: input.completed_units > input.total_units
+
+  - id: WRK-003
+    statement: >-
+      The observation is rejected with observation_out_of_order if now is before
+      the start, if the deadline is before the start, or if a known last progress
+      time is before the start or after now. Equal times are acceptable.
+    rule:
+      error: observation_out_of_order
+      when: >-
+        input.now_s < input.started_at_s
+        || input.deadline_s < input.started_at_s
+        || (has(input.last_progress_at_s) && input.last_progress_at_s != null
+        && (input.last_progress_at_s < input.started_at_s
+        || input.last_progress_at_s > input.now_s))
+
+  - id: WRK-004
+    statement: >-
+      percent_complete is the completed share of the total as a percentage,
+      rounded down. It is 100 only when every unit is finished.
+    rule:
+      output: percent_complete
+      value: input.completed_units * 100 / input.total_units
+
+  - id: WRK-005
+    statement: seconds_to_deadline is the deadline minus now, so it is negative after the deadline.
+    rule:
+      output: seconds_to_deadline
+      value: input.deadline_s - input.now_s
+
+  - id: WRK-006
+    statement: >-
+      status is the first of these that applies. completed: every unit is
+      finished. overdue: now is later than the deadline. paused: the worker
+      reports paused. unknown: last_progress_at_s is absent. stalled: more than
+      stall_after_s seconds have passed since the last progress, or since the
+      start if last_progress_at_s is null. on_track: none of the above. Being
+      exactly at the deadline is not overdue, and a gap of exactly stall_after_s
+      is not stalled.
+    rule:
+      output: status
+      value: >-
+        input.completed_units == input.total_units ? 'completed' :
+        input.now_s > input.deadline_s ? 'overdue' :
+        input.reported_state == 'paused' ? 'paused' :
+        !has(input.last_progress_at_s) ? 'unknown' :
+        input.now_s - (input.last_progress_at_s == null ? input.started_at_s : input.last_progress_at_s)
+        > input.stall_after_s ? 'stalled' : 'on_track'
+
+  - id: WRK-007
+    statement: >-
+      Without evidence about progress, a worker is never reported as on_track or
+      stalled.
+    rule:
+      assert: >-
+        has(input.last_progress_at_s)
+        || (output.status != 'on_track' && output.status != 'stalled')
+
+  - id: WRK-008
+    statement: percent_complete is 100 exactly when the status is completed.
+    rule:
+      assert: (output.percent_complete == 100) == (output.status == 'completed')

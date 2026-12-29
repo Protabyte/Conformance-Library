@@ -1,0 +1,68 @@
+{
+  "format": "protabyte.oracle/v0.1",
+  "id": "investment-eligibility-wide-numbers-and-invariants-20261224-hand-derived",
+  "capability": {
+    "id": "synthetic.investment-eligibility",
+    "version": "1.0.0"
+  },
+  "fixtures": "investment-eligibility-wide-numbers-and-invariants-20261224",
+  "method": "Worked out by hand from the requirement statements on 2026-12-24, before any implementation was run on them. The independent review had named two defect classes (results cut to 32 bits, and a percentage taken from a fraction) and two weakly tested requirements. The reviewer's cases were not seen.",
+  "author": "The AI session that also wrote the specification, the original cases, both reference evaluators and the verifier",
+  "expected": {
+    "INV-A01": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "eligible": false,
+          "payback_months": 1,
+          "reason": "over_budget"
+        }
+      },
+      "derivation": "100000000000 > 99999999999, so over budget. One month recovers it."
+    },
+    "INV-A02": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "eligible": false,
+          "payback_months": 2,
+          "reason": "over_budget"
+        }
+      },
+      "derivation": "705032704 + 4294967296 = 5000000000, so over budget. 2 x 2500000000 = 5000000000."
+    },
+    "INV-A03": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "eligible": false,
+          "payback_months": 5,
+          "reason": "payback_too_long"
+        }
+      },
+      "derivation": "Exactly on budget. 4 months return 4000000000, which is too little. 5 return 5000000000. 5 > 4."
+    },
+    "INV-A04": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "eligible": false,
+          "payback_months": 1,
+          "reason": "over_budget"
+        }
+      },
+      "derivation": "4294967297 > 4294967296. One month recovers it exactly."
+    },
+    "INV-A05": {
+      "outcome": {
+        "kind": "output",
+        "output": {
+          "eligible": true,
+          "payback_months": 600,
+          "reason": "eligible"
+        }
+      },
+      "derivation": "600 x 10000000 = 6000000000. Exactly on budget and exactly the longest period."
+    }
+  }
+}
