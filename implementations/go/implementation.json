@@ -1,0 +1,8 @@
+{
+  "format": "protabyte.implementation/v0.1",
+  "id": "protabyte-example-go",
+  "version": "0.1.0",
+  "command": ["out/evaluate"],
+  "artifacts": ["out/evaluate"],
+  "dependencyLocks": []
+}

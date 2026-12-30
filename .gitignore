@@ -9,3 +9,4 @@ __pycache__/
 .DS_Store
 qualification/work/
 .tools/
+target/

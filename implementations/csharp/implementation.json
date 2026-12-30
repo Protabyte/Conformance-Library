@@ -1,0 +1,17 @@
+{
+  "format": "protabyte.implementation/v0.1",
+  "id": "protabyte-reference-dotnet",
+  "version": "0.1.0",
+  "command": ["dotnet", "out/Protabyte.Specification.dll", "evaluate", "{specification}"],
+  "identify": ["dotnet", "out/Protabyte.Specification.dll", "identify"],
+  "artifacts": ["out/*.dll", "out/*.json"],
+  "dependencyLocks": ["packages.lock.json"],
+  "dependencyFiles": {
+    "out/Celly.dll": "e8646547b7fc8486f33c8514e6ae9eee32668c879df13c27f24a2a52cd9a13cf",
+    "out/NJsonSchema.dll": "685f888b3af774b9f070302bab3be36920c37acc8df0a9ed3c386170a00833bb",
+    "out/NJsonSchema.Annotations.dll": "044fd4d229cfd902124d1114cdf8fb93bceaf667abd543b7c8e8dba132fef11f",
+    "out/Namotion.Reflection.dll": "b6d0a44b892b3d833114aa2e153ceabbe922c1ef3c273022b59c69709da14336",
+    "out/Newtonsoft.Json.dll": "22c649f75fce5be7c7ccda8880473b634ef69ecf33f5d1ab8ad892caf47d5a07",
+    "out/YamlDotNet.dll": "e8540564580cf8cf319dcfe6273a871e27a1a829067180a2495b9688d5863c18"
+  }
+}

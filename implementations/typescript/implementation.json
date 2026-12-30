@@ -1,0 +1,9 @@
+{
+  "format": "protabyte.implementation/v0.1",
+  "id": "protabyte-example-typescript",
+  "version": "0.1.0",
+  "command": ["node", "--experimental-strip-types", "main.ts"],
+  "identify": ["node", "-e", "console.log(JSON.stringify({ runtime: 'Node.js ' + process.version }))"],
+  "artifacts": ["*.ts", "package.json"],
+  "dependencyLocks": []
+}

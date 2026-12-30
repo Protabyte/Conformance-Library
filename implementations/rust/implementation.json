@@ -1,0 +1,8 @@
+{
+  "format": "protabyte.implementation/v0.1",
+  "id": "protabyte-example-rust",
+  "version": "0.1.0",
+  "command": ["target/release/evaluate"],
+  "artifacts": ["target/release/evaluate"],
+  "dependencyLocks": []
+}
